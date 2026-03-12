@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Interview Prep — 3.5 Years Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e28;
+    --border: #242836;
+    --accent: #4fffb0;
+    --accent2: #5b8def;
+    --accent3: #f7c948;
+    --accent4: #ff6b6b;
+    --text: #e4e8f0;
+    --muted: #7a8299;
+    --tag-bg: rgba(79,255,176,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,15,20,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 52px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  nav a:hover { color: var(--accent); background: var(--tag-bg); }
+  nav .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  nav .divider { color: var(--border); margin: 0 4px; }
+
+  /* HERO */
+  .hero {
+    padding: 72px 48px 56px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--tag-bg);
+    border: 1px solid rgba(79,255,176,0.2);
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+  .topic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 13px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .pill.green { border-color: rgba(79,255,176,0.3); color: var(--accent); background: rgba(79,255,176,0.06); }
+  .pill.blue { border-color: rgba(91,141,239,0.3); color: var(--accent2); background: rgba(91,141,239,0.06); }
+  .pill.yellow { border-color: rgba(247,201,72,0.3); color: var(--accent3); background: rgba(247,201,72,0.06); }
+  .pill.red { border-color: rgba(255,107,107,0.3); color: var(--accent4); background: rgba(255,107,107,0.06); }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 48px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 70px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-green { background: rgba(79,255,176,0.1); }
+  .icon-blue { background: rgba(91,141,239,0.1); }
+  .icon-yellow { background: rgba(247,201,72,0.1); }
+  .icon-red { background: rgba(255,107,107,0.1); }
+  .icon-purple { background: rgba(161,99,255,0.1); }
+
+  .section-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .section-header .day-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(79,255,176,0.2); }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .card p, .card li {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li { padding: 3px 0; padding-left: 16px; position: relative; }
+  .card ul li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 6px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .card-grid .card { margin-bottom: 0; }
+
+  /* INTERVIEW Q&A */
+  .qa-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .qa-q {
+    padding: 14px 20px;
+    background: rgba(79,255,176,0.04);
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--accent);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .qa-q::before { content: 'Q'; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .qa-a {
+    padding: 14px 20px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.75;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .qa-a::before { content: 'A'; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent3); flex-shrink: 0; margin-top: 2px; }
+
+  /* CODE */
+  code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    background: rgba(255,255,255,0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #a8d8ff;
+  }
+  pre {
+    background: #0a0c10;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    margin: 14px 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #c9d1e8;
+  }
+  pre .comment { color: #4a5568; }
+  pre .keyword { color: var(--accent); }
+  pre .string { color: var(--accent3); }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead tr { background: var(--surface2); }
+  th { padding: 12px 16px; text-align: left; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; font-size: 11.5px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  td { padding: 11px 16px; color: var(--muted); border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--text); font-weight: 500; }
+  tr:hover td { background: rgba(255,255,255,0.015); }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    background: rgba(79,255,176,0.04);
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .highlight-box.blue { border-color: var(--accent2); background: rgba(91,141,239,0.04); }
+  .highlight-box.yellow { border-color: var(--accent3); background: rgba(247,201,72,0.04); }
+  .highlight-box.red { border-color: var(--accent4); background: rgba(255,107,107,0.04); }
+  .highlight-box strong { color: var(--text); }
+
+  /* DEFINITION LIST */
+  .def-list { list-style: none; padding: 0; }
+  .def-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .def-list li:last-child { border-bottom: none; }
+  .def-list .term {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--tag-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    min-width: 110px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .def-list .def { color: var(--muted); line-height: 1.65; }
+
+  /* PILLARS */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  @media (max-width: 650px) { .pillars { grid-template-columns: 1fr 1fr; } }
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .pillar-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .pillar-label { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .pillar-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* PHASE TIMELINE */
+  .timeline { padding: 0; list-style: none; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline li {
+    padding: 0 0 20px 50px;
+    position: relative;
+  }
+  .timeline li .dot {
+    position: absolute;
+    left: 10px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+  }
+  .timeline li strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 3px; font-size: 14px; }
+  .timeline li span { color: var(--muted); font-size: 13.5px; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 5px;
+    margin-bottom: 4px;
+  }
+  .tag-green { background: rgba(79,255,176,0.1); color: var(--accent); }
+  .tag-blue { background: rgba(91,141,239,0.1); color: var(--accent2); }
+  .tag-yellow { background: rgba(247,201,72,0.1); color: var(--accent3); }
+  .tag-red { background: rgba(255,107,107,0.1); color: var(--accent4); }
+
+  /* PRO TIP */
+  .pro-tip {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 14px 0;
+  }
+  .pro-tip-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .pro-tip-content { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
+  .pro-tip-content strong { color: var(--accent3); }
+
+  /* SEPARATOR */
+  .sep { height: 1px; background: var(--border); margin: 40px 0; }
+
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">DevOps Notes</span>
+  <span class="divider">|</span>
+  <a href="#devops-fundamentals">Fundamentals</a>
+  <a href="#sdlc">SDLC</a>
+  <a href="#linux">Linux</a>
+  <a href="#aws">AWS</a>
+  <a href="#ansible">Ansible</a>
+  <a href="#terraform">Terraform</a>
+  <a href="#cicd">CI/CD</a>
+  <a href="#docker">Docker</a>
+  <a href="#networking">Networking</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">📚 Interview Prep</div>
+  <h1>DevOps <em>Mastery</em><br>Notes</h1>
+  <p>Structured for a <strong style="color:var(--text)">3.5-year full-stack developer</strong> — every concept paired with the interview answer that goes beyond the definition.</p>
+  <div class="topic-pills">
+    <span class="pill green">DevOps Culture</span>
+    <span class="pill blue">Linux & Shell</span>
+    <span class="pill yellow">AWS & Cloud</span>
+    <span class="pill green">Ansible</span>
+    <span class="pill blue">Terraform</span>
+    <span class="pill yellow">Jenkins & CI/CD</span>
+    <span class="pill red">Docker</span>
+    <span class="pill green">GitHub Actions</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== DEVOPS FUNDAMENTALS ===== -->
+  <div class="section" id="devops-fundamentals">
+    <div class="section-header">
+      <div class="section-icon icon-green">🚀</div>
+      <h2>DevOps Fundamentals</h2>
+      <span class="day-tag">Day 1–2</span>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Interview Definition:</strong> DevOps is a cultural and engineering practice that improves software delivery through <strong>Automation</strong>, <strong>Quality</strong>, <strong>Monitoring</strong>, and <strong>Continuous Testing</strong> — compressing a 10-day deployment cycle into hours.
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num" style="color:var(--accent)">01</div>
+        <div class="pillar-label">Automation</div>
+        <div class="pillar-desc">Eliminate manual work in build & deploy</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num" style="color:var(--accent2)">02</div>
+        <div class="pillar-label">Quality</div>
+        <div class="pillar-desc">Speed without compromising the product</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num" style="color:var(--accent3)">03</div>
+        <div class="pillar-label">Monitoring</div>
+        <div class="pillar-desc">Observability of app & automation health</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num" style="color:var(--accent4)">04</div>
+        <div class="pillar-label">Testing</div>
+        <div class="pillar-desc">Continuous verification of quality</div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Waterfall</h3>
+        <ul><li>Sequential — test only at the end</li><li>Late bug discovery = very costly</li><li>No flexibility for changing requirements</li></ul>
+      </div>
+      <div class="card">
+        <h3>Agile</h3>
+        <ul><li>Iterative Sprints (2–3 weeks)</li><li>Improved dev speed & flexibility</li><li>Still has a Dev → Ops "wall"</li></ul>
+      </div>
+      <div class="card">
+        <h3>DevOps</h3>
+        <ul><li>Bridges "Code Done" → "Code Live"</li><li>Extends Agile into Operations</li><li>CI/CD + IaC + Feedback Loops</li></ul>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q">How does DevOps improve the SDLC?</div>
+      <div class="qa-a">Focus on three things: <strong>Velocity</strong> (faster transitions between coding, testing, and deployment), <strong>Reliability</strong> (automation reduces human error during handoffs), and <strong>Collaboration</strong> (breaking the silos between developers, testers, and operations).</div>
+    </div>
+  </div>
+
+  <!-- ===== SDLC ===== -->
+  <div class="section" id="sdlc">
+    <div class="section-header">
+      <div class="section-icon icon-blue">🔄</div>
+      <h2>SDLC & Org Roles</h2>
+      <span class="day-tag">Day 2</span>
+    </div>
+
+    <ul class="timeline">
+      <li><div class="dot">1</div><strong>Requirement Analysis</strong><span>Gathering info from stakeholders; BA creates a BRD (Business Requirement Document)</span></li>
+      <li><div class="dot">2</div><strong>Planning</strong><span>PM prioritizes requirements; PO breaks them into Epics & Stories</span></li>
+      <li><div class="dot">3</div><strong>Design</strong><span>Solutions Architect creates HLD (High-Level Design) & LLD (Low-Level Design)</span></li>
+      <li><div class="dot">4</div><strong>Development</strong><span>Developers & DevOps engineers implement and automate; Scrum team tracks via Jira Sprints</span></li>
+      <li><div class="dot">5</div><strong>Testing / CI</strong><span>QA + automated tests run on every commit via CI pipeline</span></li>
+      <li><div class="dot">6</div><strong>Deployment / CD</strong><span>Automated pipeline ships to staging → production with approvals or full automation</span></li>
+      <li><div class="dot">7</div><strong>Maintenance</strong><span>SRE manages availability, metrics, and performance; feedback loops inform next cycle</span></li>
+    </ul>
+
+    <div class="highlight-box blue">
+      <strong>DevOps Transformations:</strong> CI (merge daily, catch errors early) · CD (automate testing → deployment) · Shift Left (test during development) · IaC (treat infra like code) · Feedback Loops (production data → planning)
+    </div>
+
+    <div class="card">
+      <h3>Jira Terminology</h3>
+      <ul>
+        <li><strong>Epics</strong> — Large requirements (e.g., "15-minute delivery service")</li>
+        <li><strong>Stories/Tasks</strong> — Actionable items broken from Epics (e.g., "Create K8s cluster using Terraform")</li>
+        <li><strong>Sprints</strong> — 2–3 week commitment cycles</li>
+        <li><strong>Backlog</strong> — Prioritized queue of future stories</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== LINUX ===== -->
+  <div class="section" id="linux">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">🐧</div>
+      <h2>Linux & Shell Scripting</h2>
+      <span class="day-tag">Day 6–8</span>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Linux Architecture</h3>
+        <ul>
+          <li><code>Hardware</code> → Physical server</li>
+          <li><code>Kernel</code> → Manages hardware & memory</li>
+          <li><code>Shell</code> → Interface between user & Kernel (bash)</li>
+          <li><code>Applications</code> → Your apps & commands</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Essential Commands</h3>
+        <ul>
+          <li><code>ls -ltr</code> — List by time, newest last</li>
+          <li><code>grep -i "error" log</code> — Case-insensitive search</li>
+          <li><code>df -h</code> / <code>free -g</code> — Disk & RAM health</li>
+          <li><code>netstat -tuln</code> — Check open ports</li>
+          <li><code>lsof -i :3000</code> — Who's using a port</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>chmod Permission Matrix</h3>
+        <ul>
+          <li><code>4</code> = Read · <code>2</code> = Write · <code>1</code> = Execute</li>
+          <li><code>chmod 755</code> → Owner full, others read+exec</li>
+          <li><code>chmod 400</code> → Read-only (for .pem keys!)</li>
+          <li><code>chmod +x</code> → Make script executable</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px; color:var(--text); margin:18px 0 10px;">Shell Scripting Best Practices</h3>
+    <pre><span class="comment">#!/bin/bash
+# Author: Pranav | Date: 2025 | Purpose: Node Health Monitor
+# Version: 1.0</span>
+
+<span class="keyword">set -x</span>          <span class="comment"># Debug: print each command before execution</span>
+<span class="keyword">set -e</span>          <span class="comment"># Exit immediately on any error</span>
+<span class="keyword">set -o pipefail</span> <span class="comment"># Fail if ANY command in a pipe fails (critical!)</span>
+
+<span class="keyword">echo</span> <span class="string">"CPU cores: $(nproc)"</span>
+<span class="keyword">echo</span> <span class="string">"Memory: $(free -m | awk 'NR==2{print $2}') MB"</span>
+<span class="keyword">echo</span> <span class="string">"Disk: $(df -h / | awk 'NR==2{print $5}')"</span></pre>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Text Processing (Big Three)</h3>
+        <ul>
+          <li><code>grep "ERROR" file.log</code> — Search patterns</li>
+          <li><code>ps -ef | awk '{print $2}'</code> — Extract column 2 (PIDs)</li>
+          <li><code>sed -i 's/old/new/g' cfg</code> — Find & replace in file</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Crontab (Scheduling)</h3>
+        <ul>
+          <li><code>crontab -e</code> — Edit cron jobs</li>
+          <li><code>0 18 * * * /scripts/health.sh</code> — Run daily at 6 PM</li>
+          <li>Used for AWS resource tracker, log rotation, etc.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q">Why is <code>set -o pipefail</code> important?</div>
+      <div class="qa-a">Without it, a command like <code>bad_command | echo "Done"</code> returns "Success" because the last command (echo) succeeded. <code>pipefail</code> ensures that if <em>any</em> part of the chain fails, the whole script reports failure — critical for CI pipelines.</div>
+    </div>
+    <div class="qa-block">
+      <div class="qa-q">Why choose Shell over Python for DevOps tasks?</div>
+      <div class="qa-a">Shell is native to Linux — it's the "glue" that connects OS-level commands (<code>top</code>, <code>ls</code>, <code>grep</code>) much faster and with zero dependencies. Python is better for complex logic & cloud SDK interactions (Boto3).</div>
+    </div>
+  </div>
+
+  <!-- ===== AWS ===== -->
+  <div class="section" id="aws">
+    <div class="section-header">
+      <div class="section-icon icon-yellow">☁️</div>
+      <h2>AWS Core Services</h2>
+      <span class="day-tag">Day 4, 12–13</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Service</th><th>What it is</th><th>Interview Focus</th></tr></thead>
+        <tbody>
+          <tr><td><strong>EC2</strong></td><td>Scalable virtual servers (IaaS)</td><td>IAM roles, Security Groups, T2 micro free tier, key pairs</td></tr>
+          <tr><td><strong>VPC</strong></td><td>Virtual Private Cloud — your network layer</td><td>Subnets, Security Groups, Inbound/Outbound rules</td></tr>
+          <tr><td><strong>S3</strong></td><td>Object storage (files, logs, uploads)</td><td>Encrypted by default; used for Terraform state remote backends</td></tr>
+          <tr><td><strong>IAM</strong></td><td>Identity & Access Management</td><td><strong>Principle of Least Privilege</strong> — never use root user daily</td></tr>
+          <tr><td><strong>Lambda</strong></td><td>Serverless, event-driven compute</td><td>vs EC2: Lambda = short-lived tasks; EC2 = long-running apps</td></tr>
+          <tr><td><strong>CloudWatch</strong></td><td>Monitoring & observability</td><td>Performance metrics, CPU usage, logs — operational tool</td></tr>
+          <tr><td><strong>CloudTrail</strong></td><td>API activity auditing</td><td>Who did what, when — compliance & security tool</td></tr>
+          <tr><td><strong>EKS</strong></td><td>Managed Kubernetes</td><td>vs ECS: EKS = open-standard K8s; ECS = AWS proprietary</td></tr>
+          <tr><td><strong>KMS</strong></td><td>Key Management Service</td><td>Encryption keys for data at rest and in transit</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>4 Ways to Create Infrastructure</h3>
+        <ul>
+          <li><strong>Console (UI)</strong> — One-off tests & learning</li>
+          <li><strong>CLI</strong> — Quick automation scripts</li>
+          <li><strong>SDK (Boto3)</strong> — App-integrated logic (e.g., auto-shutdown Dev instances at 8 PM)</li>
+          <li><strong>IaC (Terraform/CFT)</strong> — Industry standard, version controlled</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Security Best Practices</h3>
+        <ul>
+          <li>Never hardcode access keys — use IAM Roles or AWS Vault</li>
+          <li>Security Groups = virtual firewall; open only required ports</li>
+          <li>SSH uses <code>.pem</code> key with <code>chmod 400</code></li>
+          <li>Use <code>0.0.0.0/0</code> CIDR only when truly public</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q">CloudWatch vs. CloudTrail — what's the difference?</div>
+      <div class="qa-a"><strong>CloudWatch</strong> is for operational monitoring — CPU, memory, application logs, alarms. <strong>CloudTrail</strong> is for security auditing — it logs every API call made in your account (who created/deleted a resource, from which IP, at what time).</div>
+    </div>
+  </div>
+
+  <!-- ===== ANSIBLE ===== -->
+  <div class="section" id="ansible">
+    <div class="section-header">
+      <div class="section-icon icon-red">⚙️</div>
+      <h2>Ansible — Configuration Management</h2>
+      <span class="day-tag">Day 14–15</span>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Core Concept:</strong> Ansible is an <strong>agentless</strong>, push-based configuration management tool. It connects to target servers via SSH (Linux) or WinRM (Windows) and ensures they are in a <strong>desired state</strong>. It is <strong>idempotent</strong> — running the same playbook twice produces the same result.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Ansible</th><th>Puppet / Chef</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Model</strong></td><td>Push (you push configs out)</td><td>Pull (agents check master)</td></tr>
+          <tr><td><strong>Architecture</strong></td><td>Agentless (just SSH)</td><td>Agent required on every node</td></tr>
+          <tr><td><strong>Language</strong></td><td>YAML + Python</td><td>Puppet DSL / Ruby</td></tr>
+          <tr><td><strong>Dynamic Inventory</strong></td><td>Yes — auto-detects cloud servers</td><td>Requires manual setup</td></tr>
+          <tr><td><strong>Best For</strong></td><td>App deployment, config mgmt</td><td>Large enterprise compliance</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Ad-hoc vs. Playbooks</h3>
+        <ul>
+          <li><strong>Ad-hoc</strong> — Quick one-liner tasks (e.g., restart a service)</li>
+          <li><strong>Playbooks</strong> — Complex, multi-step YAML configs; version-controlled</li>
+          <li>Run: <code>ansible-playbook -i inventory playbook.yaml</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Roles (Interview Favorite)</h3>
+        <ul>
+          <li>Created via <code>ansible-galaxy role init &lt;name&gt;</code></li>
+          <li><code>tasks/</code> — Main steps</li>
+          <li><code>handlers/</code> — Only run when triggered (e.g., restart on config change)</li>
+          <li><code>vars/</code> — Variables; <code>templates/</code> — Jinja2 dynamic files</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q">Ansible vs. Terraform — when do you use which?</div>
+      <div class="qa-a">Use <strong>Terraform for provisioning</strong> (creating VMs, VPCs, cloud resources) and <strong>Ansible for configuration</strong> (installing Nginx, Java, databases, setting up environment variables on those VMs). They're complementary, not competing tools.</div>
+    </div>
+    <div class="qa-block">
+      <div class="qa-q">What is idempotency in Ansible?</div>
+      <div class="qa-a">Ansible only makes changes if the current state doesn't match the desired state. If a package is already installed, it won't re-install it. This prevents configuration drift and makes playbooks safe to re-run. Use <strong>Modules</strong> (like <code>apt</code>, <code>service</code>) over raw shell commands — modules handle idempotency natively.</div>
+    </div>
+
+    <div class="pro-tip">
+      <div class="pro-tip-icon">💡</div>
+      <div class="pro-tip-content">For a Full Stack interview: <strong>"We use Ansible Roles to deploy our Node.js backend — one role installs Node, copies build artifacts, and uses a Handler to restart PM2 only if the config changed. Combined with Terraform for provisioning the EC2 instances, our infra is fully automated."</strong></div>
+    </div>
+  </div>
+
+  <!-- ===== TERRAFORM ===== -->
+  <div class="section" id="terraform">
+    <div class="section-header">
+      <div class="section-icon icon-purple">🏗️</div>
+      <h2>Terraform — Infrastructure as Code</h2>
+      <span class="day-tag">Day 16–17</span>
+    </div>
+
+    <div class="highlight-box blue">
+      <strong>Key Insight:</strong> Terraform is "API as Code." It translates your human-readable HCL into cloud-provider API calls, making it <strong>cloud-agnostic</strong> (AWS + Azure + GCP from one codebase). This avoids "vendor lock-in" with CloudFormation (AWS-only) or ARM (Azure-only).
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Terraform Lifecycle</h3>
+        <ul>
+          <li><code>terraform init</code> — Downloads provider plugins</li>
+          <li><code>terraform plan</code> — Dry run (shows what changes)</li>
+          <li><code>terraform apply</code> — Executes changes</li>
+          <li><code>terraform destroy</code> — Removes all managed infra</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>State File (<code>terraform.tfstate</code>)</h3>
+        <ul>
+          <li>Single source of truth — maps config to real resources</li>
+          <li><strong>Never commit to public Git</strong> (contains secrets, IPs)</li>
+          <li>Store in <strong>S3 backend</strong> + <strong>DynamoDB locking</strong></li>
+          <li>Separate state files per environment (Dev/Stage/Prod)</li>
+        </ul>
+      </div>
+    </div>
+
+    <pre><span class="comment"># main.tf — Example: EC2 with S3 remote state backend</span>
+<span class="keyword">terraform</span> {
+  backend <span class="string">"s3"</span> {
+    bucket         = <span class="string">"my-tfstate-bucket"</span>
+    key            = <span class="string">"prod/terraform.tfstate"</span>
+    region         = <span class="string">"ap-south-1"</span>
+    dynamodb_table = <span class="string">"terraform-lock"</span>  <span class="comment"># Prevents concurrent applies</span>
+  }
+}
+
+<span class="keyword">provider</span> <span class="string">"aws"</span> { region = <span class="string">"ap-south-1"</span> }
+
+<span class="keyword">resource</span> <span class="string">"aws_instance" "web"</span> {
+  ami           = <span class="string">"ami-0c55b159cbfafe1f0"</span>
+  instance_type = <span class="string">"t2.micro"</span>
+}</pre>
+
+    <div class="qa-block">
+      <div class="qa-q">Company uses AWS for storage and Azure for CI/CD — how do you manage infra?</div>
+      <div class="qa-a">Use Terraform with multiple providers defined in the same codebase. By configuring an AWS provider for S3 buckets and an Azure provider for DevOps resources, I can manage both clouds from a single Terraform project without learning two separate toolchains.</div>
+    </div>
+    <div class="qa-block">
+      <div class="qa-q">Imperative vs. Declarative infrastructure?</div>
+      <div class="qa-a">CLI is <strong>imperative</strong> — you give step-by-step commands ("create this, then that"). Terraform/CloudFormation is <strong>declarative</strong> — you define the desired end state, and the tool figures out how to get there. Declarative is easier to version-control, audit, and replicate across environments.</div>
+    </div>
+  </div>
+
+  <!-- ===== CI/CD ===== -->
+  <div class="section" id="cicd">
+    <div class="section-header">
+      <div class="section-icon icon-green">🔁</div>
+      <h2>CI/CD — Jenkins & GitHub Actions</h2>
+      <span class="day-tag">Day 18–22</span>
+    </div>
+
+    <div class="card">
+      <h3>End-to-End CI/CD Flow (Interview Answer)</h3>
+      <ul>
+        <li><strong>Trigger:</strong> Developer pushes to GitHub → webhook fires Jenkins instantly</li>
+        <li><strong>Build:</strong> Jenkins pulls code, runs Maven/npm build</li>
+        <li><strong>Quality Gate:</strong> SonarQube static analysis + security scan (AppScan)</li>
+        <li><strong>Containerize:</strong> Docker image built & pushed to Docker Hub / ECR</li>
+        <li><strong>Deploy:</strong> Jenkins updates <code>deployment.yaml</code> in Git with new image tag</li>
+        <li><strong>GitOps:</strong> Argo CD detects the change, syncs & deploys to Kubernetes automatically</li>
+      </ul>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>GitHub Actions</th><th>Jenkins</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Hosting</strong></td><td>SaaS — no setup needed</td><td>Self-hosted (EC2) required</td></tr>
+          <tr><td><strong>Maintenance</strong></td><td>Low — GitHub manages it</td><td>High — you manage plugins & security</td></tr>
+          <tr><td><strong>Config</strong></td><td>YAML in <code>.github/workflows/</code></td><td>Groovy — Jenkinsfile</td></tr>
+          <tr><td><strong>Portability</strong></td><td>Low — tied to GitHub</td><td>High — runs anywhere</td></tr>
+          <tr><td><strong>Best For</strong></td><td>Open source, GitHub projects</td><td>Enterprise, complex pipelines</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Jenkins Key Concepts</h3>
+        <ul>
+          <li><strong>Webhooks > Poll SCM</strong> — Webhooks are instantaneous; Poll SCM wastes resources</li>
+          <li><strong>Docker Agents</strong> — Each stage runs in isolated container (no dependency conflicts)</li>
+          <li><strong>HashiCorp Vault</strong> — Store secrets externally; pipeline fetches at runtime</li>
+          <li><strong>Shared Libraries</strong> — Reusable pipeline code across teams</li>
+          <li>Backup <code>.jenkins</code> folder for disaster recovery</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>GitHub Actions Key Concepts</h3>
+        <ul>
+          <li>Hierarchy: <strong>Workflow → Job → Step</strong></li>
+          <li>Triggers: <code>on: [push, pull_request]</code></li>
+          <li>Runner: <code>runs-on: ubuntu-latest</code></li>
+          <li><strong>Matrix Builds</strong> — Test across multiple OS/versions simultaneously</li>
+          <li>Secrets stored in <strong>Settings → Secrets and variables → Actions</strong></li>
+          <li>Self-hosted runners for custom hardware or compliance needs</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q">Why choose Argo CD over Ansible for Kubernetes deployment?</div>
+      <div class="qa-a">Argo CD is a <strong>GitOps tool</strong> that continuously monitors the cluster. If someone manually deletes a pod, Argo CD detects the "drift" and recreates it to match the state in Git. Ansible is imperative — it runs once and doesn't monitor ongoing drift.</div>
+    </div>
+    <div class="qa-block">
+      <div class="qa-q">How do you handle dependency conflicts in Jenkins?</div>
+      <div class="qa-a">We use <strong>Docker Agents</strong>. Each stage runs in its own isolated container with specific versions of Node, Python, or Java. This keeps worker nodes clean and eliminates version conflicts between pipeline stages.</div>
+    </div>
+
+    <div class="pro-tip">
+      <div class="pro-tip-icon">💡</div>
+      <div class="pro-tip-content"><strong>Jenkins Checklist (show architectural maturity):</strong> Webhooks over Poll SCM · Docker Agents over static workers · HashiCorp Vault over plaintext secrets · Declarative Pipelines (Jenkinsfile) over Freestyle projects · Shared Libraries for reusable code</div>
+    </div>
+  </div>
+
+  <!-- ===== DOCKER ===== -->
+  <div class="section" id="docker">
+    <div class="section-header">
+      <div class="section-icon icon-blue">🐳</div>
+      <h2>Docker — Containers Deep Dive</h2>
+      <span class="day-tag">Day 23–29</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Physical Server</th><th>Virtual Machine</th><th>Container</th></tr></thead>
+        <tbody>
+          <tr><td><strong>OS</strong></td><td>1 OS per box</td><td>Full Guest OS per VM</td><td>Shares Host Kernel</td></tr>
+          <tr><td><strong>Weight</strong></td><td>—</td><td>Heavy (Hypervisor)</td><td>Lightweight (no Guest OS)</td></tr>
+          <tr><td><strong>Security</strong></td><td>Highest isolation</td><td>Strong (hardware-level)</td><td>Weaker but manageable</td></tr>
+          <tr><td><strong>Startup</strong></td><td>Minutes</td><td>Minutes</td><td>Milliseconds</td></tr>
+          <tr><td><strong>Use Case</strong></td><td>Legacy apps</td><td>Isolated workloads</td><td>Microservices, CI/CD</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:14px; color:var(--text); margin: 20px 0 12px;">Docker Lifecycle</h3>
+    <ul class="def-list">
+      <li><span class="term">Dockerfile</span><span class="def">Text file with instructions to build the environment (base image, copy code, install deps, expose ports, CMD)</span></li>
+      <li><span class="term">docker build</span><span class="def">Creates an immutable Image (blueprint/snapshot) from the Dockerfile</span></li>
+      <li><span class="term">docker run</span><span class="def">Creates a running Container from the Image</span></li>
+      <li><span class="term">docker push</span><span class="def">Uploads the Image to a Registry (Docker Hub, AWS ECR)</span></li>
+    </ul>
+
+    <h3 style="font-size:14px; color:var(--text); margin: 20px 0 12px;">Multi-Stage Builds (Critical for Senior Roles)</h3>
+    <div class="highlight-box">
+      Multi-stage builds dramatically reduce image size — from <strong>~861 MB to 1.83 MB</strong> in a Go app demo. The build tools stay in Stage 1; only the final binary goes into the production-ready Stage 2.
+    </div>
+    <pre><span class="comment"># Stage 1: Builder (has all build tools)</span>
+<span class="keyword">FROM</span> golang:1.19 <span class="keyword">AS</span> build
+<span class="keyword">WORKDIR</span> /app
+<span class="keyword">COPY</span> . .
+<span class="keyword">RUN</span> go build -o main .
+
+<span class="comment"># Stage 2: Final — Distroless, no shell, no attack surface</span>
+<span class="keyword">FROM</span> gcr.io/distroless/base
+<span class="keyword">COPY</span> --from=build /app/main /main
+<span class="keyword">ENTRYPOINT</span> [<span class="string">"/main"</span>]</pre>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Dockerfile Instructions</h3>
+        <ul>
+          <li><code>COPY</code> — Local files only</li>
+          <li><code>ADD</code> — Local files + URLs + auto-extracts .tar.gz</li>
+          <li><code>CMD</code> — Default args, can be overridden at runtime</li>
+          <li><code>ENTRYPOINT</code> — Fixed executable, cannot be easily overridden</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Docker Real-World Challenges</h3>
+        <ul>
+          <li><strong>SPOF:</strong> Docker Daemon — if it crashes, all containers fail (Podman is daemon-less)</li>
+          <li><strong>Root Privileges:</strong> Daemon runs as root — compromise = host access</li>
+          <li><strong>Resource Contention:</strong> One greedy container can starve others (use limits)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px; color:var(--text); margin: 20px 0 12px;">Volumes & Persistent Storage</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Bind Mount</th><th>Docker Volume ✅ Recommended</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Managed by</strong></td><td>You (host file path)</td><td>Docker CLI</td></tr>
+          <tr><td><strong>Portability</strong></td><td>Low — tied to host path</td><td>High — works across environments</td></tr>
+          <tr><td><strong>Use Case</strong></td><td>Development (live code reload)</td><td>Production databases, logs</td></tr>
+          <tr><td><strong>Cloud Integration</strong></td><td>None</td><td>AWS EBS, EFS, S3 drivers</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><span class="comment"># Preferred: --mount flag (verbose, team-readable)</span>
+docker run -d --mount source=myVolume,target=/app nginx:latest
+
+<span class="comment"># Volume management commands</span>
+docker volume create myVolume
+docker volume ls
+docker volume inspect myVolume  <span class="comment"># Check Mountpoint</span></pre>
+
+    <div class="qa-block">
+      <div class="qa-q">How do you secure Docker containers?</div>
+      <div class="qa-a">Three layers: (1) Use <strong>Distroless or Alpine</strong> base images — no shell = no tools for attackers. (2) Implement <strong>Custom Bridge Networks</strong> to isolate sensitive containers (e.g., payments service unreachable from frontend). (3) Use scanning tools like <strong>Snyk</strong> to detect vulnerabilities before pushing to production.</div>
+    </div>
+
+    <div class="pro-tip">
+      <div class="pro-tip-icon">💬</div>
+      <div class="pro-tip-content">Use this phrasing in interviews: <strong>"In my previous project, we reduced our image size from 1GB to 150MB using multi-stage builds, and secured our database containers by placing them on a dedicated custom bridge network."</strong></div>
+    </div>
+  </div>
+
+  <!-- ===== NETWORKING ===== -->
+  <div class="section" id="networking">
+    <div class="section-header">
+      <div class="section-icon icon-purple">🌐</div>
+      <h2>Docker Networking & General Networking</h2>
+      <span class="day-tag">Day 28</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Network Type</th><th>Use Case</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bridge (Default)</strong></td><td>Standard apps on same host</td><td>Uses <code>docker0</code>; containers get <code>172.17.x.x</code> IPs; not secure enough for prod</td></tr>
+          <tr><td><strong>Custom Bridge</strong></td><td>Isolated microservices</td><td>Containers on different bridges cannot talk — use for DB/payment containers</td></tr>
+          <tr><td><strong>Host</strong></td><td>Max performance</td><td>Shares host IP/ports directly; very insecure — no network isolation</td></tr>
+          <tr><td><strong>Overlay</strong></td><td>Multi-host / clusters</td><td>Connects containers across different physical servers (K8s / Docker Swarm)</td></tr>
+          <tr><td><strong>None</strong></td><td>Maximum security isolation</td><td>Disables all networking for the container</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Network Commands</h3>
+        <ul>
+          <li><code>docker network ls</code> — List all networks</li>
+          <li><code>docker network create secure-net</code> — Custom bridge</li>
+          <li><code>docker run --network secure-net nginx</code></li>
+          <li><code>docker inspect &lt;container&gt;</code> — Check <code>NetworkSettings</code> for assigned IP</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Networking Fundamentals</h3>
+        <ul>
+          <li>IPv4: 4 bytes (32 bits) — range 0–255 per octet</li>
+          <li>CIDR <code>0.0.0.0/0</code> = any IP (use carefully)</li>
+          <li>Ports: SSH=22, HTTP=80, HTTPS=443, common apps=3000/8080</li>
+          <li>DNS maps domain names → IP addresses</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="qa-q">How do you isolate a database container?</div>
+      <div class="qa-a">Create a <strong>Custom Bridge Network</strong> and attach only the backend and database containers to it. Exclude the public-facing frontend — it cannot directly reach the DB even if compromised. The backend acts as the only gateway.</div>
+    </div>
+    <div class="qa-block">
+      <div class="qa-q">What is the risk of the default Bridge network?</div>
+      <div class="qa-a">All containers share a common virtual ethernet (<code>docker0</code>). If one container is compromised, the attacker can reach all other containers on the same bridge network by scanning the <code>172.17.x.x</code> range. A Custom Bridge provides logical isolation between container groups.</div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="highlight-box yellow">
+      <strong>Continuous Delivery vs. Continuous Deployment:</strong> <em>Continuous Delivery</em> has a human approval step before production. <em>Continuous Deployment</em> is fully automated — no human approval required. Most enterprises use Continuous Delivery for production.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
